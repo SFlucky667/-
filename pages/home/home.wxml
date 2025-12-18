@@ -1,0 +1,90 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- 轮播图 -->
+  <view class="banner">
+    <swiper class="swiper" autoplay indicator-dots circular>
+      <swiper-item wx:for="{{banners}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+  </view>
+  <!-- 通知 -->
+  <view class="center-bar">
+  <view class="center-bar-left">
+  <view class="center-bar-left-icon">
+  <image src="../../images/open.png"/>
+  </view>
+  <view class="center-bar-left-txt">
+     <text class="center-bar-left-top">
+     <text style="color:#FF6600;">客服时间：</text>8:00-22:00</text>
+     <text>新店开业，全部8折优惠！可电话预定！</text>
+  </view>
+  </view>
+  <view class="center-bar-right" bind:tap="call">
+  <image src="../../images/tel.png"/>
+  <text>电话</text>
+  </view>
+  <view class="center-bar-right" bind:tap="call">
+  <image src="../../images/tabBar/my.png"/>
+  <text>加微信</text>
+  </view>
+  </view>
+  <!-- 商品 -->
+  <view class="shop">
+  <!-- 左侧商品分类 -->
+  <scroll-view class="shop-left" scroll-y style="height: {{shopHeight}}rpx;">
+  <view class="shop-left-item {{selectedCategory==index? 'shop-left-item-on':''}}" wx:for="{{goodsList}}" wx:key="index" bind:tap="changeCategory" data-index="{{index}}">{{item.category}}</view>
+</scroll-view>
+ <!-- 右侧商品列表 -->
+<scroll-view scroll-top="{{scrollTop}}" scroll-with-animation
+  class="shop-right" 
+  scroll-y 
+  style="height: {{shopHeight}}rpx;"
+  bind:scroll="onScroll"
+>
+  <!-- 商品信息，包括类名及当前分类下的商品 -->
+  <view class="shop-right-goods" wx:for="{{goodsList}}" wx:key="index">
+    <!-- 类名 -->
+    <view class="goods-category">{{item.category}}</view>
+
+    <!-- 具体商品 -->
+    <view class="goods-item" wx:for="{{item.goods}}" wx:for-item="goodsItem" wx:for-index="goodsIndex" wx:key="goodsIndex" bind:tap="showGoodsInfoDetail" data-detail="{{goodsItem}}">
+      <!-- 商品图片 -->
+      <view class="goods-img">
+        <lazy-image src="{{goodsItem.img[0]}}" mode="aspectFill" />
+        <!-- 商品已售罄遮罩 -->
+        <view class="goods-img-sold-out" wx:if="{{goodsItem.goods_count==0}}">已结束</view>
+      </view>
+      <!-- 商品信息 -->
+      <view class="goods-info">
+        <!-- 商品的标题 -->
+        <text class="goods-info-title">{{goodsItem.goods_name}}</text>
+        <!-- 商品的剩余数量 -->
+        <text class="goods-info-count">剩余名额：{{goodsItem.goods_count}}</text>
+
+        <!-- 商品信息底部的部分 -->
+        <view class="goods-info-bottom">
+          <!-- 价格 -->
+          <text class="goods-info-bottom-price">售价：{{goodsItem.goods_price}}</text>
+          <!-- 加号 -->
+          <!-- <image 
+            src="../../images/shop/count_+.png" 
+            class="goods-info-bottom-add" 
+          /> -->
+          <count goodsCount="{{goodsItem.goods_count}}" num="{{goodsItem.num||0}}" bind:choose-count="chooseCountInHome" data-category-index="{{index}}" data-goods-index="{{goodsIndex}}" data-goodsinfo="{{goodsItem}}"></count>
+        </view>
+
+        <!-- 商品信息遮罩 -->
+        <view class="goods-sold-out" wx:if="{{goodsItem.goods_count==0}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无商品时底部显示的内容 -->
+  <view class="shop-right-none">已经到底了</view>
+</scroll-view>
+</view>
+ 
+</view>
+<!-- visible属性是自定义组件里定义的，只有这里能用 -->
+<goods-info visible="{{goodsVisible}}" detail="{{goodsDetail}}" bind:cart="addCart" bind:buy="buy"></goods-info>

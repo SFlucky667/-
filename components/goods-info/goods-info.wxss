@@ -1,0 +1,134 @@
+/* components/goods-info/goods-info.wxss */
+.bg {
+  background-color: rgba(0, 0, 0, .3);
+  /* 固定定位。定位基准：浏览器视口 */
+  position: fixed;
+  /* 上、下、左、右都是0，这样就铺满整个屏幕了 */
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* 设置为最高层级 */
+  z-index: 999;
+  /* 弹性布局 */
+  display: flex;
+  /* 沿交叉轴方向居中 */
+  align-items: center;
+  /* 沿主轴方向居中 */
+  justify-content: center;
+}
+
+.goods {
+  width: 90%;
+  /* 白色背景 */
+  background-color: #ffffff;
+  /* 四个角带一点椭圆形 */
+  border-radius: 16rpx;
+  overflow: hidden;
+  /* 增加相对定位 */
+  position: relative;
+}
+.goods .goods-close{
+  width: 50rpx;
+  height:50rpx;
+  position:absolute;
+  top:10rpx;
+  right:10rpx;
+  z-index:1000;
+}
+/* 商品详情轮播图 */
+.goods .goods-swiper {
+  width: 100%;
+  height: 40vh;
+}
+
+/* 商品详情轮播图中的图片 */
+.goods .goods-swiper image {
+  width: 100%;
+  height: 100%;
+}
+/* 商品基本信息 */
+.goods .goods-info {
+  height: 300rpx;
+}
+
+.goods .goods-info .goods-name {
+  padding: 20rpx 30rpx;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.goods .goods-info .goods-count {
+  font-size: 24rpx;
+  padding-left: 30rpx;
+}
+
+.goods .goods-info .goods-desc {
+  padding: 10rpx 30rpx 30rpx 30rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.goods .goods-info .goods-desc .goods-desc-title {
+  font-weight: bold;
+  margin-top: 10rpx;
+  font-size: 30rpx;
+  line-height: 34rpx;
+}
+
+.goods .goods-info .goods-desc .goods-desc-content {
+  font-size: 24rpx;
+  margin-top: 16rpx;
+  line-height: 34rpx;
+}
+/* 底部价格、数量和按钮 */
+.goods .goods-bottom {
+  height: 250rpx;
+  border: 2rpx solid #eeeeee;
+}
+
+/* 单价、数量 */
+.goods .goods-bottom .goods-bottom-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx 0 40rpx;
+  margin: 30rpx 0;
+}
+
+/* 单价 */
+.goods .goods-bottom .goods-bottom-top .goods-price {
+  font-size: 40rpx;
+}
+
+
+
+/* 加入购物车、立即购买 */
+.goods .goods-bottom .goods-bottom-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.goods .goods-bottom .goods-bottom-bottom view {
+  height: 90rpx;
+  line-height: 90rpx;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 加入购物车按钮 */
+.goods .goods-bottom .goods-bottom-bottom .btn-cart {
+  background-color: #3096d1;
+  width: 260rpx;
+  border-radius: 46rpx 0 0 46rpx;
+}
+
+/* 立即购买按钮 */
+.goods .goods-bottom .goods-bottom-bottom .btn-buy {
+  background-color: #d17e30;
+  width: 260rpx;
+  border-radius: 0 46rpx 46rpx 0;
+}

@@ -1,0 +1,20 @@
+/* components/count/count.wxss */
+/* 增加、减少商品数量 */
+.goods-choose-count {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* 增加、减少商品数量的图标 */
+ .goods-choose-count image {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+/* 商品数量 */
+ .goods-choose-count view {
+  width: 36rpx;
+  text-align: center;
+  font-size: 34rpx;
+}

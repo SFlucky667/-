@@ -1,0 +1,43 @@
+<!--components/goods-info/goods-info.wxml-->
+<!-- 弹窗背景 -->
+<view class="bg" wx:if="{{visible}}">
+<!-- 商品内容 -->
+<view class="goods">
+<!-- 能够关闭窗口的图标 -->
+<image src="../../images/shop/close.png" class="goods-close" bind:tap="close"/>
+<!-- 产品轮播图 -->
+<swiper class="goods-swiper">
+<swiper-item wx:for="{{detail.img}}" wx:key="index">
+<image src="{{item}}"/>
+</swiper-item>
+</swiper>
+<!-- 商品基本信息 -->
+<scroll-view class="goods-info" scroll-y>
+<!-- 商品名称 -->
+<view class="goods-name">{{detail.goods_name}}</view>
+<!-- 商品数量 -->
+<view class="goods-count">已参与人数：{{detail.goods_count}}</view>
+<!-- 商品描述 -->
+<view class="goods-desc">
+  <view class="goods-desc-title">商品描述</view>
+  <view class="goods-desc-content">{{detail.goods_desc}}</view>
+</view>
+</scroll-view>
+<!-- 底部价格及按钮 -->
+<view class="goods-bottom">
+<!-- 单价，数量 -->
+<view class="goods-bottom-top">
+<!-- 价格 -->
+<view class="goods-price">￥{{detail.goods_price}}</view>
+<!-- 使用自定义组件count（增加，减少商品数量） -->
+<!-- 并将商品库存通过属性传递给自定义组件 -->
+<count goodsCount="{{detail.goods_count}}"  num="{{detail.num||0}}" bind:choose-count="chooseCount"></count>
+</view>
+<!-- 加入购物车，购买 -->
+<view class="goods-bottom-bottom">
+<view class="btn-cart" bind:tap="handleCart">加入购物车</view> 
+<view class="btn-buy" bind:tap="handleBuy">立即购买</view>
+</view>
+</view>
+</view>
+</view>

@@ -1,0 +1,47 @@
+<!--pages/my/my.wxml-->
+<view class="container">
+<!-- 未登录 -->
+<block wx:if="{{!isLogin}}">
+   <view class="unlogin">
+   <text class="unlogin-title">用户登录</text>
+   <!-- 头像按钮 -->
+   <view class="unlogin-avatar">
+   <text class="avatar-text">头像：</text>
+   <!-- 获取用户头像，button的open-type要设置为chooseAvatar -->
+   <!-- bindchooseseavatar:获取用户头像回调 -->
+   <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+   <image src="{{userInfo?userInfo.avatarUrl:defaultAvatarUrl}}" class="avatar-img"/>
+   </button>
+   </view>
+   <!-- 昵称 -->
+   <view class="unlogin-nickname">
+   <text class="avatar-text">昵称：</text>
+   <!-- 绑定失去焦点事件 -->
+   <input type="nickname" placeholder="请输入昵称" bindblur="getNickname"/>
+   </view>
+   <!-- 登录按钮 -->
+   <view class="unlogin-btn" bind:tap="login">登录</view>
+   </view>
+</block>
+<!-- 已登录 -->
+<block wx:else>
+<!-- 头像和昵称 -->
+<view class="user">
+  <view class="cu-avatar sm round margin-left" style="background-image:url('{{userInfo && userInfo.avatarUrl ? userInfo.avatarUrl : defaultAvatarUrl}}');"></view>
+  <text class="user-nickname">{{userInfo && userInfo.nickname ? userInfo.nickname : '未设置昵称'}}</text>
+</view>
+<!-- 功能按钮 -->
+<view class="links">
+<!-- 分享按钮 -->
+<button class="link-item" open-type="share">
+<image src="../../images/my/share.png" class="link-item-icon"/>
+<text class="link-item-text">分享有礼</text>
+</button>
+<!-- 退出登录按钮 -->
+<button class="link-item" bind:tap="logout">
+  <image src="../../images/my/logout.png" class="link-item-icon"/>
+  <text class="link-item-text">退出登录</text>
+</button>
+</view>
+</block>
+</view>

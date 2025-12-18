@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/order/order",
+    "pages/cart/cart",
+    "pages/my/my"
+  ],
+    "window": {
+    "navigationBarTitleText": "学习星球小程序",
+    "navigationBarBackgroundColor": "#ffa500"
+  },
+  "tabBar": {
+    "color": "#bfbfbf",
+    "selectedColor": "#d4237a",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tabBar/home.png","selectedIconPath":"images/tabBar/selected.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "images/tabBar/order.png","selectedIconPath":"images/tabBar/selected.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/tabBar/cart.png","selectedIconPath":"images/tabBar/selected.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/tabBar/my.png","selectedIconPath":"images/tabBar/selected.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+ 
+}

@@ -1,0 +1,51 @@
+<!--pages/cart/cart.wxml-->
+<view class="container">
+<!-- 购物车为空 -->
+<block wx:if="{{carts.length==0}}">
+<view class="empty">
+<image src="../../images/cart/cart_empty.png" class="empty-img"/>
+<view class="empty-text">购物车空空如也，快来选一件吧!</view>
+</view>
+</block>
+<!-- 购物车不为空 -->
+<block wx:else>
+<!-- 购物车列表 -->
+<scroll-view class="goods-list" scroll-y style="height:{{scrollHeight}}rpx;">
+<!-- 商品 -->
+<view class="goods-item" wx:for="{{carts}}" wx:key="index">
+<!-- 复选框 -->
+<view class="goods-item-checkbox">
+<image bind:tap="setCheckbox" data-index="{{index}}" src="{{item.is_chosen?'../../images/cart/choose_selected.png':'../../images/cart/choose_unselected.png'}}"/>
+</view>
+<!-- 商品图片 -->
+<view class="goods-item-pic"><image src="{{item.img[0]}}"/></view>
+<!-- 商品信息 -->
+<view class="goods-item-info">
+<!-- 名称 -->
+<view class="goods-info-name">{{item.goods_name}}
+</view>
+<!-- 商品描述 -->
+<view class="goods-info-desc">{{item.goods_desc}}</view>
+<!-- 商品价格和数量 -->
+<view class="goods-info-bottom">
+<!-- 商品单价 -->
+<text>￥{{item.goods_price}}</text>
+<!-- 选择商品数量 -->
+<count goodsCount="{{item.goods_count}}" num="{{item.num||0}}" bind:choose-count="chooseCountInCart" data-goodsinfo="{{item}}"></count>
+</view>
+</view>
+</view>
+</scroll-view>
+<!-- 合计 -->
+<view class="goods-footer">
+<!-- 左侧金额合计 -->
+<view class="goods-footer-total">
+<image bind:tap="selectAll" class="goods-footer-total-checkbox" src="{{isAllSelected?'../../images/cart/choose_selected.png':'../../images/cart/choose_unselected.png'}}"/>
+<text class="goods-footer-total-text">合计</text>
+<text class="goods-footer-total-money">￥{{totalMoney}}</text>
+</view>
+<!-- 右侧按钮 -->
+<view class="gods-footer-btn" bind:tap="handleOK">选好了</view>
+</view>
+</block>
+</view>

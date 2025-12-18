@@ -1,0 +1,9 @@
+<!--components/lazy-image/lazy-image.wxml-->
+<view class="lazy-image-container">
+  <image 
+    src="{{currentSrc}}" 
+    class="lazy-image" 
+    mode="{{mode}}"
+    style="{{style}}"
+  />
+</view>

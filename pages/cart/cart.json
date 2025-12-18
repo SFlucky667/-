@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "count":"/components/count/count",
+    "lazy-image":"/components/lazy-image/lazy-image"
+  },
+  "navigationBarTitleText": "购物车"
+}

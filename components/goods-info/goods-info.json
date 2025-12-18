@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "count":"../count/count",
+    "lazy-image":"../lazy-image/lazy-image"
+  }
+}

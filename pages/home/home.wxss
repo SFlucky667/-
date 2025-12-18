@@ -1,0 +1,201 @@
+/* pages/home/home.wxss */
+.container {
+  width: 100vw;
+  height: 100vw;
+  font-size: 26rpx;
+}
+.banner {
+  width: 100%;
+  height: 350rpx;
+}
+.banner .swiper {
+  width: 100%;
+  height: 100%;
+}
+.banner .swiper image {
+  width: 100%;
+  height: 100%;
+}
+/* 通知 */
+.center-bar {
+  width: 100%;
+  height: 100rpx;
+  box-sizing: border-box;
+  padding: 10rpx 20rpx;
+  background-color: #f8f8f8;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2rpx solid #eeeeee;
+  border-bottom: 2rpx solid #eeeeee;
+}
+
+.center-bar .center-bar-left .center-bar-left-icon image {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.center-bar .center-bar-right image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.center-bar .center-bar-left {
+  display: flex;
+  align-items: center;
+}
+
+.center-bar .center-bar-left .center-bar-left-txt {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10rpx;
+}
+
+.center-bar .center-bar-left .center-bar-left-txt .center-bar-left-txt-top {
+  font-weight: bold;
+}
+
+.center-bar .center-bar-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-right: 10rpx;
+}
+/* 商品区域 */
+.shop {
+  display: flex;
+  background-color: #f8f8f8;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 16rpx;
+}
+/* 左侧商品分类区域 */
+.shop-left {
+  width: 200rpx;
+}
+
+/* 左侧商品分类的单个分类 */
+.shop-left .shop-left-item {
+  height: 100rpx;
+  color: #867d48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 左侧商品分类某个分类被选中时 */
+.shop-left .shop-left-item-on {
+  background-color: #fff;
+  color: #980000;
+  font-weight: bold;
+}
+/* 右侧商品区 */
+.shop-right {
+  background-color: #fff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-right .shop-right-goods {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-img image {
+  height: 180rpx;
+  width: 180rpx;
+  border-radius: 30rpx;
+  border: 2rpx solid #f0f0f0;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info .goods-info-bottom image {
+  width: 70rpx;
+  height: 70rpx;
+}
+
+.shop-right .shop-right-goods .goods-category {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding-left: 20rpx;
+  /* 粘性定位：结合了相对定位和固定定位的混合定位 */
+  /* 粘性定位必须添加 top、left、right、bottom 中的一个才有效 */
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 100;
+}
+
+.shop-right .shop-right-goods .goods-item {
+  display: flex;
+  margin: 10rpx 16rpx;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-img {
+  position: relative;
+  height: 180rpx;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-img .goods-img-sold-out {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30rpx;
+  color: #fff;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 24rpx;
+  flex: 1;
+  position: relative;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info .goods-info-title {
+  font-size: 30rpx;
+  line-height: 46rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info .goods-info-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info .goods-info-bottom .goods-info-bottom-price {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ff1515;
+}
+
+.shop-right .shop-right-goods .goods-item .goods-info .goods-sold-out {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 30;
+}
+
+.shop-right .shop-right-none {
+  margin-left: 20rpx;
+  padding: 50rpx;
+  box-sizing: border-box;
+}

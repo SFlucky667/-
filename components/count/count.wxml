@@ -1,0 +1,15 @@
+<!--components/count/count.wxml-->
+<!-- 将增加，减少商品数量的内容转移到count组建中 -->
+<view class="goods-choose-count">
+<!-- 已经选择的商品数量大于0时，才显示减号和商品数量，否则不显示 -->
+
+<!-- <block>标签是微信小程序的逻辑控制标签，用于条件渲染或循环渲染 -->
+<!-- 特点：1. 不会在页面中生成实际的DOM元素；2. 只作为逻辑容器使用；3. 可以承载wx:if、wx:for等指令 -->
+<!-- 作用：在不增加额外DOM节点的情况下，对多个组件进行条件渲染或循环渲染 -->
+<block wx:if="{{num>0}}">
+<image src="../../images/shop/count_-.png" catch:tap="decrease"/>
+<view>{{num}}</view>
+</block>
+<image src="../../images/shop/count_+.png" catch:tap="increase"/>
+<!-- 冒泡事件：当一个组件上的事件被处罚后，该事件会想父节点传递 -->
+</view>

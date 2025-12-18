@@ -1,0 +1,142 @@
+/* pages/order/order.wxss */
+@import'../../styles/main.wxss';
+/* 订单 */
+.order {
+  padding: 0 60rpx;
+}
+
+/* 无订单 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty .empty-img {
+  width: 170rpx;
+  height: 170rpx;
+}
+
+.empty .empty-text {
+  height: 40rpx;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 40rpx;
+}
+/* 有订单 */
+.order-list {
+  margin: 26rpx;
+  padding: 34rpx 24rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+}
+/* 订单编号、状态 */
+.order-list .order-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26rpx;
+  color: #8799a3;
+  padding-bottom: 26rpx;
+  border-bottom: 2rpx solid #e6e6e6;
+}
+
+.order-list .order-header .order-code {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: red;
+}
+
+.order-list .order-header .order-status {
+  font-size: 30rpx;
+}
+
+/* 订单商品信息 */
+.order-list .order-goods {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx 0;
+}
+
+.order-list .order-goods .order-goods-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* 订单商品图片 */
+.order-list .order-goods .order-goods-left .goods-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 2rpx solid #999999;
+  margin-right: 20rpx;
+}
+
+.order-list .order-goods .order-goods-left .goods-name {
+  width: 350rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.order-list .order-goods .order-goods-right {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: #999999;
+  font-size: 24rpx;
+}
+/* 合计 */
+.order-list .order-total {
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #e6e6e6;
+  margin-bottom: 20rpx;
+}
+
+.order-list .order-total .goods-num {
+  color: #e03997;
+  font-size: 24rpx;
+}
+
+.order-list .order-total .goods-num text {
+  color: black;
+  margin: 0 6rpx;
+}
+
+.order-list .order-total .goods-total-money {
+  margin-left: 26rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.order-list .order-total .goods-total-money text {
+  font-weight: 900;
+  font-size: 28rpx;
+}
+/* 订单操作 */
+.order-list .order-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.order-list .order-btn view {
+  margin: 0 10rpx;
+  border: 2rpx solid #98002e;
+  font-size: 24rpx;
+  padding: 14rpx;
+  border-radius: 24rpx;
+}
+
+.order-list .order-btn .pay {
+  background-color: #98002e;
+  color: #ffffff;
+}

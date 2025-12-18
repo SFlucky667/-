@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "goods-info": "../../components/goods-info/goods-info",
+    "count":"../../components/count/count",
+    "lazy-image":"../../components/lazy-image/lazy-image"
+  }
+}
